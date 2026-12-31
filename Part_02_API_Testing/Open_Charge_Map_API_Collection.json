@@ -1,0 +1,527 @@
+{
+  "info": {
+    "_postman_id": "928d2a28-e82d-4065-b65c-7b062f6a7191",
+    "name": "Open Charge Map API Tests",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61100378",
+    "_collection_link": "https://go.postman.co/collection/61100378-928d2a28-e82d-4065-b65c-7b062f6a7191?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Open Charge Map API Tests",
+      "item": [
+        {
+          "name": "Retrieve POIs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// 1. Verify HTTP status",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// 2. Verify response time",
+                  "pm.test(\"Response time is below 1000ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+                  "});",
+                  "",
+                  "// 3. Verify response is valid JSON",
+                  "pm.test(\"Response is valid JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "// 4. Verify response is an array",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Response body is an array\", function () {",
+                  "    pm.expect(response).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "// 5. Verify returned records have the expected structure",
+                  "pm.test(\"Charging points have required fields\", function () {",
+                  "    pm.expect(response.length).to.be.above(0);",
+                  "",
+                  "    response.forEach(function (poi) {",
+                  "        pm.expect(poi.ID).to.be.a(\"number\");",
+                  "        pm.expect(poi.AddressInfo).to.be.an(\"object\");",
+                  "        pm.expect(poi.AddressInfo.Latitude).to.be.a(\"number\");",
+                  "        pm.expect(poi.AddressInfo.Longitude).to.be.a(\"number\");",
+                  "        pm.expect(poi.Connections).to.be.an(\"array\");",
+                  "    });",
+                  "});",
+                  "",
+                  "// 6. Verify returned locations belong to desired country",
+                  "const expectedCountry = pm.environment.get(\"countrycode\");",
+                  "pm.test(\"Charging points belong to requested country\", function () {",
+                  "    response.forEach(function (poi) {",
+                  "        pm.expect(poi.AddressInfo.Country.ISOCode).to.eql(expectedCountry);",
+                  "    });",
+                  "});",
+                  "",
+                  "// 7. Verify maximum result count",
+                  "pm.test(\"Number of results does not exceed maxresults\", function () {",
+                  "    pm.expect(response.length).to.be.at.most(",
+                  "        Number(pm.environment.get(\"maxresults\"))",
+                  "    );",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/poi/?latitude={{latitude}}&longitude={{longitude}}&distance={{distance}}&countrycode={{countrycode}}&maxresults={{maxresults}}&key={{api_key}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "poi",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "{{latitude}}"
+                },
+                {
+                  "key": "longitude",
+                  "value": "{{longitude}}"
+                },
+                {
+                  "key": "distance",
+                  "value": "{{distance}}"
+                },
+                {
+                  "key": "countrycode",
+                  "value": "{{countrycode}}"
+                },
+                {
+                  "key": "maxresults",
+                  "value": "{{maxresults}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve POIs - Non-numeric Latitude",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/poi/?latitude=abc&longitude={{longitude}}&distance={{distance}}&countrycode={{countrycode}}&maxresults={{maxresults}}&key={{api_key}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "poi",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "abc"
+                },
+                {
+                  "key": "longitude",
+                  "value": "{{longitude}}"
+                },
+                {
+                  "key": "distance",
+                  "value": "{{distance}}"
+                },
+                {
+                  "key": "countrycode",
+                  "value": "{{countrycode}}"
+                },
+                {
+                  "key": "maxresults",
+                  "value": "{{maxresults}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve POIs - Invalid Latitude",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/poi/?latitude=999&longitude={{longitude}}&distance={{distance}}&countrycode={{countrycode}}&maxresults={{maxresults}}&key={{api_key}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "poi",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "999"
+                },
+                {
+                  "key": "longitude",
+                  "value": "{{longitude}}"
+                },
+                {
+                  "key": "distance",
+                  "value": "{{distance}}"
+                },
+                {
+                  "key": "countrycode",
+                  "value": "{{countrycode}}"
+                },
+                {
+                  "key": "maxresults",
+                  "value": "{{maxresults}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve POIs - Invalid Longitude",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/poi/?latitude={{latitude}}&longitude=999&distance={{distance}}&countrycode={{countrycode}}&maxresults={{maxresults}}&key={{api_key}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "poi",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "{{latitude}}"
+                },
+                {
+                  "key": "longitude",
+                  "value": "999"
+                },
+                {
+                  "key": "distance",
+                  "value": "{{distance}}"
+                },
+                {
+                  "key": "countrycode",
+                  "value": "{{countrycode}}"
+                },
+                {
+                  "key": "maxresults",
+                  "value": "{{maxresults}}"
+                },
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve POIs - Missing API Key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// 1. Verify the API rejects requests without an API key",
+                  "pm.test(\"Request without API key is rejected\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([401, 403]);",
+                  "});",
+                  "",
+                  "// 2. Verify the error message explains the missing API key",
+                  "pm.test(\"Error message identifies missing API key\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(",
+                  "        \"You must specify an API key\"",
+                  "    );",
+                  "});",
+                  "",
+                  "// 3. Verify the API does not return a successful response",
+                  "pm.test(\"Request is not successful\", function () {",
+                  "    pm.expect(pm.response.code).to.not.equal(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/poi/?latitude={{latitude}}&longitude={{longitude}}&distance={{distance}}&countrycode={{countrycode}}&maxresults={{maxresults}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "poi",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "{{latitude}}"
+                },
+                {
+                  "key": "longitude",
+                  "value": "{{longitude}}"
+                },
+                {
+                  "key": "distance",
+                  "value": "{{distance}}"
+                },
+                {
+                  "key": "countrycode",
+                  "value": "{{countrycode}}"
+                },
+                {
+                  "key": "maxresults",
+                  "value": "{{maxresults}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve POIs - Invalid API Key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// 1. Verify the API rejects invalid credentials",
+                  "pm.test(\"Request with invalid API key is rejected\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "// 2. Verify the error message identifies an invalid API key",
+                  "pm.test(\"Error message identifies invalid API key\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"Invalid API key.\");",
+                  "});",
+                  "",
+                  "// 3. Verify the request is not successful",
+                  "pm.test(\"Request is not successful\", function () {",
+                  "    pm.expect(pm.response.code).to.not.equal(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/poi/?latitude={{latitude}}&longitude={{longitude}}&distance={{distance}}&countrycode={{countrycode}}&maxresults={{maxresults}}&key=invalid_test_key_12345",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "poi",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "{{latitude}}"
+                },
+                {
+                  "key": "longitude",
+                  "value": "{{longitude}}"
+                },
+                {
+                  "key": "distance",
+                  "value": "{{distance}}"
+                },
+                {
+                  "key": "countrycode",
+                  "value": "{{countrycode}}"
+                },
+                {
+                  "key": "maxresults",
+                  "value": "{{maxresults}}"
+                },
+                {
+                  "key": "key",
+                  "value": "invalid_test_key_12345"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve Reference Data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// 1. Verify HTTP status",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// 2. Verify response time",
+                  "pm.test(\"Response time is below 1000ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+                  "});",
+                  "",
+                  "// 3. Verify response is valid JSON",
+                  "pm.test(\"Response is valid JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "// 4. Verify main response structure",
+                  "pm.test(\"Response contains reference data collections\", function () {",
+                  "    pm.expect(response).to.be.an(\"object\");",
+                  "    pm.expect(response.ChargerTypes).to.be.an(\"array\");",
+                  "    pm.expect(response.ConnectionTypes).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "// 5. Verify ChargerTypes structure",
+                  "pm.test(\"ChargerTypes contain valid records\", function () {",
+                  "    pm.expect(response.ChargerTypes.length).to.be.above(0);",
+                  "",
+                  "    response.ChargerTypes.forEach(function (charger) {",
+                  "        pm.expect(charger.ID).to.be.a(\"number\");",
+                  "        pm.expect(charger.Title).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(charger.Comments === null ||",
+                  "            typeof charger.Comments === \"string\").to.be.true;",
+                  "        pm.expect(charger.IsFastChargeCapable).to.be.a(\"boolean\");",
+                  "    });",
+                  "});",
+                  "",
+                  "// 6. Verify ConnectionTypes structure",
+                  "pm.test(\"ConnectionTypes contain valid records\", function () {",
+                  "    pm.expect(response.ConnectionTypes.length).to.be.above(0);",
+                  "",
+                  "    response.ConnectionTypes.forEach(function (connection) {",
+                  "        pm.expect(connection.ID).to.be.a(\"number\");",
+                  "        pm.expect(connection.Title).to.be.a(\"string\").and.not.empty;",
+                  "",
+                  "        pm.expect(",
+                  "            connection.FormalName === null ||",
+                  "            typeof connection.FormalName === \"string\"",
+                  "        ).to.be.true;",
+                  "",
+                  "        pm.expect(",
+                  "            connection.IsDiscontinued === null ||",
+                  "            typeof connection.IsDiscontinued === \"boolean\"",
+                  "        ).to.be.true;",
+                  "",
+                  "        pm.expect(",
+                  "            connection.IsObsolete === null ||",
+                  "            typeof connection.IsObsolete === \"boolean\"",
+                  "        ).to.be.true;",
+                  "    });",
+                  "});",
+                  "",
+                  "// 7. Verify unique IDs in each collection",
+                  "pm.test(\"Reference data IDs are unique within each collection\", function () {",
+                  "    const chargerIds = response.ChargerTypes.map(item => item.ID);",
+                  "    const connectionIds = response.ConnectionTypes.map(item => item.ID);",
+                  "",
+                  "    pm.expect(new Set(chargerIds).size).to.eql(chargerIds.length);",
+                  "    pm.expect(new Set(connectionIds).size).to.eql(connectionIds.length);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/referencedata/?key={{api_key}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "referencedata",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{api_key}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "noauth"
+      }
+    }
+  ]
+}

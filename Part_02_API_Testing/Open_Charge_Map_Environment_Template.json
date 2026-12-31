@@ -1,0 +1,42 @@
+{
+  "name": "Open Charge Map - Test",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "https://api.openchargemap.io/v3",
+      "enabled": true
+    },
+    {
+      "key": "api_key",
+      "value": "YOUR_API_KEY",
+      "enabled": true
+    },
+    {
+      "key": "latitude",
+      "value": "52.5200",
+      "enabled": true
+    },
+    {
+      "key": "longitude",
+      "value": "13.4050",
+      "enabled": true
+    },
+    {
+      "key": "distance",
+      "value": "10",
+      "enabled": true
+    },
+    {
+      "key": "countrycode",
+      "value": "DE",
+      "enabled": true
+    },
+    {
+      "key": "maxresults",
+      "value": "10",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "version": 1
+}
